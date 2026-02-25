@@ -47,7 +47,7 @@ struct MetroLinesSheet: View {
                                 .foregroundColor(.white)
                                 .font(.body)
 
-                            HStack(spacing: 6) {
+                            HStack(alignment: .top, spacing: 6) {
                                 Text(String(format: "metroLines.nearestStation".localized, nearest.name))
                                     .font(.subheadline)
                                     .foregroundColor(.white)

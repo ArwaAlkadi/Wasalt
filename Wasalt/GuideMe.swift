@@ -205,7 +205,7 @@ User selects a station using:
 metroVM.selectDestination(station)
 
 3) Start Trip
-On “Start Trip”:
+On "Start Trip":
 - Permissions are checked.
 - User location is passed to:
   metroVM.startTrip(userLocation:)
@@ -338,6 +338,82 @@ Accessed using:
 
 Metro line names use:
 MetroLine.displayName
+
+==================================================
+1️⃣3️⃣ GPS BACKUP SYSTEM (FALLBACK)
+==================================================
+
+PURPOSE:
+The GPS signal inside metro tunnels and stations
+can be weak, stale, or inaccurate.
+The backup system ensures arrival and approaching
+alerts still fire even when GPS quality is poor.
+
+WHEN DOES THE BACKUP ACTIVATE?
+The backup ONLY activates when GPS is considered bad:
+- Signal is stale (older than 8 seconds)
+- Accuracy is invalid (negative value)
+- Accuracy is worse than 50 meters
+
+When GPS is good, only GPS-based detection is used.
+
+--------------------------------------------------
+IMPROVEMENT 1 – isMoving Detection
+--------------------------------------------------
+
+Problem:
+Inside the metro, iOS often returns speed = -1 (unknown).
+Relying on speed alone was not reliable enough.
+
+Solution:
+The app now also considers a station change as movement.
+
+Logic:
+isMoving = stationChanged OR speed >= threshold OR speed < 0
+
+This makes movement detection more accurate
+when the train moves between stations.
+
+--------------------------------------------------
+IMPROVEMENT 2 – Anti-Jump Tolerance
+--------------------------------------------------
+
+Problem:
+When GPS is bad, the nearest station could briefly
+jump one station backward (wrong direction).
+The old logic blocked any backward movement entirely,
+which could prevent valid updates if the user
+actually went back one station.
+
+Solution:
+Allow a tolerance of 1 station in the wrong direction.
+Only block jumps of 2 or more stations.
+
+Logic (Forward trip):
+  if nearest.order < last - 1 → block update
+
+Logic (Backward trip):
+  if nearest.order > last + 1 → block update
+
+This prevents false jumps while still allowing
+real single-station corrections.
+
+--------------------------------------------------
+IMPROVEMENT 3 – Approaching Alert with ETA Guard
+--------------------------------------------------
+
+Problem:
+When stationsRemaining <= 2, the approaching alert
+could fire too early on lines with closely spaced stations.
+
+Solution:
+Added an ETA check alongside the station count check.
+The alert only fires when BOTH conditions are true:
+- stationsRemaining <= 2
+- etaMinutes <= 6
+
+This prevents premature approaching alerts
+while keeping the backup reliable.
 
 ==================================================
 SUMMARY

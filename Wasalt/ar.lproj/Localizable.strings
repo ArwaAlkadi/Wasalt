@@ -146,7 +146,7 @@
 "tracking.change" = "تغيير المحطة";
 "tracking.endTrip" = "إنهاء الرحلة";
 "tracking.nextStation" = "محطتك هي القادمة";
-"tracking.nearDestination" = "...";
+"tracking.nearDestination" = "قربنا نوصل";
 
 // MARK: - Arrival
 "arrival.title" = "وصلت";

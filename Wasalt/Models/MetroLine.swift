@@ -24,12 +24,12 @@ enum MetroLine: String, CaseIterable, Identifiable {
     // Line main color
     var color: Color {
         switch self {
-        case .blue: return .blue
-        case .red: return .red
-        case .orange: return .orange
-        case .yellow: return .yellow
-        case .green: return .green
-        case .purple: return .purple
+        case .blue: return ._1Blue
+        case .red: return ._1Red
+        case .orange: return ._1Orange
+        case .yellow: return ._1Yellow
+        case .green: return ._1Green
+        case .purple: return ._1Purple
         }
     }
 

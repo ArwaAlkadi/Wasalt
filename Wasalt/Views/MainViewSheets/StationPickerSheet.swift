@@ -55,12 +55,12 @@ struct StationSheetView: View {
                     HStack(alignment: .top, spacing: 6) {
                         Image(systemName: "exclamationmark.triangle")
                             .font(.body.bold())
-                            .foregroundColor(colorScheme == .dark ? .red1 : .yellow)
+                            .foregroundColor(colorScheme == .dark ? .red1 : ._1Yellow)
                             .imageScale(.medium)
 
                         Text(metroVM.statusText)
                             .font(.subheadline.bold())
-                            .foregroundColor(colorScheme == .dark ? .red1 : .yellow)
+                            .foregroundColor(colorScheme == .dark ? .red1 : ._1Yellow)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 10)

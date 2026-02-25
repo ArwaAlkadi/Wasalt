@@ -11,7 +11,7 @@ import Combine
 // MARK: - Trip Radius
 enum TripRadius {
     static let arrival: CLLocationDistance = 250.0
-    static let approaching: CLLocationDistance = 500.0
+    static let approaching: CLLocationDistance = 600.0
     static let wrongDirection: CLLocationDistance = 500.0
 }
 
@@ -44,6 +44,15 @@ final class MetroTripViewModel: ObservableObject {
     private let arrivalDistance: CLLocationDistance = TripRadius.arrival
     private let approachingDistance: CLLocationDistance = TripRadius.approaching
 
+    // Backup triggers only when GPS is bad / missing / stale
+    private let gpsAccuracyThreshold: CLLocationAccuracy = 50.0
+    private let gpsStaleThreshold: TimeInterval = 8.0
+    private let movingSpeedThreshold: CLLocationSpeed = 1.0
+
+    // Fallback stability counters
+    private var arrivedStationsHits: Int = 0
+    private var nearStationsHits: Int = 0
+
     // MARK: - Trip Direction
     private enum TripDirection { case forward, backward }
     private var tripDirection: TripDirection?
@@ -58,7 +67,6 @@ final class MetroTripViewModel: ObservableObject {
     private var lastKnownOrder: Int?
 
     // MARK: - Init
-    /// Initializes the trip view model and observes trip expiration from LocationManager
     init(
         stations: [Station],
         notificationManager: LocalNotificationManager = .shared,
@@ -84,20 +92,17 @@ final class MetroTripViewModel: ObservableObject {
     }
 
     // MARK: - Line Selection
-    /// Filters stations based on the selected metro line
     func filterStations(for line: MetroLine) {
         self.stations = line.stations
         self.allStations = MetroData.allStations
         resetProgress(keepDestination: false)
     }
 
-    /// Sets the selected destination station
     func selectDestination(_ station: Station) {
         selectedDestination = station
     }
 
     // MARK: - Start Trip
-    /// Starts a new trip based on the user’s current location
     func startTrip(userLocation: CLLocation?) {
         guard let dest = selectedDestination else {
             statusText = "sheet.status.chooseDestination".localized
@@ -138,6 +143,10 @@ final class MetroTripViewModel: ObservableObject {
             lastKnownOrder = baseStation.order
             statusText = ""
             isChangingDestination = false
+
+            // reset fallback counters
+            arrivedStationsHits = 0
+            nearStationsHits = 0
 
             let fakeLocation = CLLocation(
                 latitude: baseStation.coordinate.latitude,
@@ -215,19 +224,21 @@ final class MetroTripViewModel: ObservableObject {
         didFireWrongDirectionAlert = false
         statusText = ""
 
+        // reset fallback counters
+        arrivedStationsHits = 0
+        nearStationsHits = 0
+
         notificationManager.scheduleLocationNotifications(for: dest)
         updateProgress(for: location)
     }
 
     // MARK: - Location Updates
-    /// Updates trip progress when user location changes
     func userLocationUpdated(_ location: CLLocation?) {
         guard isTracking, let location = location else { return }
         updateProgress(for: location)
     }
 
     // MARK: - Trip Controls
-    /// Ends the trip and resets all trip-related state
     func endTripAndReset() {
         isTracking = false
         resetProgress(keepDestination: false)
@@ -235,7 +246,6 @@ final class MetroTripViewModel: ObservableObject {
         notificationManager.cancelTripNotifications()
     }
 
-    /// Cancels the current trip and allows selecting a new destination
     func cancelAndChooseAgain() {
         isTracking = false
 
@@ -257,16 +267,19 @@ final class MetroTripViewModel: ObservableObject {
         activeAlert = nil
         statusText = ""
         isChangingDestination = true
+
+        // reset fallback counters
+        arrivedStationsHits = 0
+        nearStationsHits = 0
+
         notificationManager.cancelTripNotifications()
     }
 
-    /// Clears the currently active in-app alert
     func clearActiveAlert() {
         activeAlert = nil
     }
 
     // MARK: - Stations Between Start and Destination
-    /// Returns all stations between the start and destination stations
     var middleStations: [Station] {
         guard let start = startStation,
               let dest = selectedDestination
@@ -285,7 +298,6 @@ final class MetroTripViewModel: ObservableObject {
         }
     }
 
-    /// Checks whether a station has already been passed
     func isStationReached(_ station: Station) -> Bool {
         guard let direction = tripDirection else { return false }
         guard let currentOrder = currentNearestStation?.order else { return false }
@@ -299,10 +311,31 @@ final class MetroTripViewModel: ObservableObject {
     }
 
     // MARK: - Progress Updates
-    /// Updates ETA, remaining stations, alerts, and arrival state
     private func updateProgress(for location: CLLocation) {
         guard let dest = selectedDestination,
               let nearest = nearestStation(to: location, in: stations) else { return }
+
+        // Decide GPS quality (backup only if GPS is bad/missing/stale)
+        let isStale = Date().timeIntervalSince(location.timestamp) > gpsStaleThreshold
+        let isAccuracyInvalid = location.horizontalAccuracy < 0
+        let isGPSAccurate = !isStale && !isAccuracyInvalid && location.horizontalAccuracy <= gpsAccuracyThreshold
+        let isGPSBad = !isGPSAccurate
+
+        // [EDIT 1] isMoving: also considers station change as movement indicator
+        let stationChanged = (currentNearestStation?.order != nearest.order)
+        let isMoving = stationChanged || location.speed >= movingSpeedThreshold || location.speed < 0
+
+        // [EDIT 2] Anti-jump when GPS is bad: allow 1 station tolerance instead of hard block
+        if isGPSBad,
+           let last = currentNearestStation?.order,
+           let dir = tripDirection {
+            switch dir {
+            case .forward:
+                if nearest.order < last - 1 { return }
+            case .backward:
+                if nearest.order > last + 1 { return }
+            }
+        }
 
         if let current = currentNearestStation, current.order != nearest.order {
             lastPassedStation = current
@@ -323,26 +356,43 @@ final class MetroTripViewModel: ObservableObject {
         )
         let distanceToDest = destLocation.distance(from: location)
 
-        if distanceToDest <= arrivalDistance {
-            statusText = String(format: "trip.arrived".localized, dest.name)
-            isTracking = false
-            showArrivalSheet = true
-            upcomingStations = []
+        // Fallback counters (only when GPS is bad AND moving)
+        if isGPSBad && isMoving && stationsRemaining == 0 {
+            arrivedStationsHits += 1
+        } else {
+            arrivedStationsHits = 0
+        }
 
-            if !didFireArrivalAlert {
-                activeAlert = .arrival(stationName: dest.name)
-                didFireArrivalAlert = true
-                notificationManager.cancelTripNotifications()
-            }
+        if isGPSBad && isMoving && stationsRemaining > 0 && stationsRemaining <= 2 {
+            nearStationsHits += 1
+        } else {
+            nearStationsHits = 0
+        }
+
+        // Arrival: GPS accurate + close distance
+        let arrivedByGPS = isGPSAccurate && distanceToDest <= arrivalDistance
+
+        // Backup: only when GPS is bad (or stale) + stable confirmation
+        let arrivedByStations = isGPSBad && isMoving && arrivedStationsHits >= 3
+
+        if arrivedByGPS || arrivedByStations {
+            handleArrival(destination: dest)
             return
         }
 
         statusText = ""
 
+        // Approaching: GPS accurate in range
+        let isNearByGPS = isGPSAccurate &&
+                          distanceToDest <= approachingDistance &&
+                          distanceToDest > arrivalDistance
+
+        // [EDIT 3] Backup: added etaMinutes <= 6 to prevent early trigger
+        let isNearByStations = isGPSBad && isMoving && nearStationsHits >= 2 && etaMinutes <= 6
+
         if !didFireApproachingAlert,
            !didFireArrivalAlert,
-           distanceToDest <= approachingDistance,
-           distanceToDest > arrivalDistance {
+           (isNearByGPS || isNearByStations) {
 
             activeAlert = .approaching(
                 stationName: dest.name,
@@ -352,8 +402,20 @@ final class MetroTripViewModel: ObservableObject {
         }
     }
 
+    private func handleArrival(destination: Station) {
+        statusText = String(format: "trip.arrived".localized, destination.name)
+        isTracking = false
+        showArrivalSheet = true
+        upcomingStations = []
+
+        if !didFireArrivalAlert {
+            activeAlert = .arrival(stationName: destination.name)
+            didFireArrivalAlert = true
+            notificationManager.cancelTripNotifications()
+        }
+    }
+
     // MARK: - Wrong Direction Check
-    /// Detects whether the user is moving in the wrong direction
     private func checkWrongDirection(currentOrder: Int) {
         guard let direction = tripDirection,
               let lastOrder = lastKnownOrder,
@@ -383,7 +445,6 @@ final class MetroTripViewModel: ObservableObject {
     }
 
     // MARK: - Remaining Stations + ETA
-    /// Calculates remaining stations, total ETA, and next station
     private func computeRemainingStationsAndTime(
         from current: Station,
         to dest: Station
@@ -428,7 +489,6 @@ final class MetroTripViewModel: ObservableObject {
     }
 
     // MARK: - Upcoming Stations
-    /// Returns the list of upcoming stations toward the destination
     private func computeUpcomingStations(from current: Station, to dest: Station) -> [Station] {
         guard let direction = tripDirection else { return [] }
 
@@ -448,7 +508,6 @@ final class MetroTripViewModel: ObservableObject {
     }
 
     // MARK: - Helpers
-    /// Finds the nearest station to the given location
     private func nearestStation(to location: CLLocation, in list: [Station]) -> Station? {
         list.min { lhs, rhs in
             let lhsLoc = CLLocation(latitude: lhs.coordinate.latitude, longitude: lhs.coordinate.longitude)
@@ -457,14 +516,12 @@ final class MetroTripViewModel: ObservableObject {
         }
     }
 
-    /// Checks whether two stations represent the same physical location
     private func isSamePhysicalStation(_ a: Station, _ b: Station) -> Bool {
         let aLoc = CLLocation(latitude: a.coordinate.latitude, longitude: a.coordinate.longitude)
         let bLoc = CLLocation(latitude: b.coordinate.latitude, longitude: b.coordinate.longitude)
         return aLoc.distance(from: bLoc) < 25
     }
 
-    /// Resets all trip-related state
     private func resetProgress(keepDestination: Bool) {
         if !keepDestination {
             selectedDestination = nil
@@ -484,10 +541,13 @@ final class MetroTripViewModel: ObservableObject {
         lastKnownOrder = nil
         activeAlert = nil
         isChangingDestination = false
+
+        // reset fallback counters
+        arrivedStationsHits = 0
+        nearStationsHits = 0
     }
 
     // MARK: - Terminal Station
-    /// Returns the correct terminal station based on trip direction
     var correctTerminalStation: Station? {
         guard let start = startStation,
               let dest = selectedDestination else { return nil }
@@ -502,7 +562,6 @@ final class MetroTripViewModel: ObservableObject {
     }
 
     // MARK: - Suggested Lines
-    /// Finds all metro lines that include the given station
     private func findLinesForStation(_ station: Station) -> [MetroLine] {
         var lines: [MetroLine] = []
         for line in MetroLine.allCases {

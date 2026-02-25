@@ -145,8 +145,8 @@
 "tracking.destination" = "Destination";
 "tracking.change" = "Change Station";
 "tracking.endTrip" = "End Trip";
-"tracking.nextStation" = "Your next station is coming in %@ min";
-"tracking.nearDestination" = "...";
+"tracking.nextStation" = "Your station is next";
+"tracking.nearDestination" = "Almost there";
 
 // MARK: - Arrival
 "arrival.title" = "You have arrived";

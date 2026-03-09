@@ -64,6 +64,7 @@ struct StationSheetView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 10)
+                    .padding(.top, 5)
                     .padding(.bottom, 10)
                 }
 

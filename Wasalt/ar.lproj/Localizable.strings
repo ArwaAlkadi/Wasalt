@@ -183,3 +183,15 @@
 "metro.line.green" = "المسار الأخضر";
 "metro.line.purple" = "المسار البنفسجي";
 
+// MARK: - ActivityKit
+"liveActivity.etaLabel" = "الوقت المتوقع للوصول";
+"liveActivity.start" = "المحطة الحالية";
+"liveActivity.destination" = "الوجهة";
+"liveActivity.nextStation" = "المحطة القادمة:";
+"liveActivity.stationsRemaining" = "%@ محطة متبقية";
+"liveActivity.arrivingNext" = "المحطة القادمة";
+"liveActivity.nearArrival" = "قريب من الوصول";
+"liveActivity.etaValue" = "%@ دقيقة";
+"liveActivity.compactNext" = "القادمة";
+"liveActivity.compactNear" = "قريب";
+"liveActivity.compactEta" = "%@ د";

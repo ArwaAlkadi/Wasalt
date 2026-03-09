@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		EC8270F52F5F4D7100FC56B7 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC8270F42F5F4D7100FC56B7 /* WidgetKit.framework */; };
+		EC8270F72F5F4D7100FC56B7 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC8270F62F5F4D7100FC56B7 /* SwiftUI.framework */; };
+		EC8271022F5F4D7200FC56B7 /* WasaltWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EC8270F22F5F4D7100FC56B7 /* WasaltWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		EC0F907F2ECD2D79005A2E49 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +27,36 @@
 			remoteGlobalIDString = EC0F90702ECD2D77005A2E49;
 			remoteInfo = Wasalt;
 		};
+		EC8271002F5F4D7200FC56B7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EC0F90692ECD2D77005A2E49 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EC8270F12F5F4D7100FC56B7;
+			remoteInfo = WasaltWidgetsExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EC8271072F5F4D7200FC56B7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EC8271022F5F4D7200FC56B7 /* WasaltWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		EC0F90712ECD2D77005A2E49 /* Wasalt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wasalt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC0F907E2ECD2D79005A2E49 /* WasaltTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WasaltTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC0F90882ECD2D79005A2E49 /* WasaltUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WasaltUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC8270F22F5F4D7100FC56B7 /* WasaltWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WasaltWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC8270F42F5F4D7100FC56B7 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		EC8270F62F5F4D7100FC56B7 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -37,6 +67,22 @@
 			);
 			target = EC0F90702ECD2D77005A2E49 /* Wasalt */;
 		};
+		EC8271062F5F4D7200FC56B7 /* Exceptions for "WasaltWidgets" folder in "WasaltWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = EC8270F12F5F4D7100FC56B7 /* WasaltWidgetsExtension */;
+		};
+		EC82710F2F5F4DEE00FC56B7 /* Exceptions for "Wasalt" folder in "WasaltWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"/Localized: Localizable.strings",
+				Assets.xcassets,
+				Widgets/MetroActivityAttributes.swift,
+			);
+			target = EC8270F12F5F4D7100FC56B7 /* WasaltWidgetsExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -44,6 +90,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				EC8270ED2F5F4A4C00FC56B7 /* Exceptions for "Wasalt" folder in "Wasalt" target */,
+				EC82710F2F5F4DEE00FC56B7 /* Exceptions for "Wasalt" folder in "WasaltWidgetsExtension" target */,
 			);
 			path = Wasalt;
 			sourceTree = "<group>";
@@ -56,6 +103,14 @@
 		EC0F908B2ECD2D79005A2E49 /* WasaltUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = WasaltUITests;
+			sourceTree = "<group>";
+		};
+		EC8270F82F5F4D7100FC56B7 /* WasaltWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				EC8271062F5F4D7200FC56B7 /* Exceptions for "WasaltWidgets" folder in "WasaltWidgetsExtension" target */,
+			);
+			path = WasaltWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -82,6 +137,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EC8270EF2F5F4D7100FC56B7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC8270F72F5F4D7100FC56B7 /* SwiftUI.framework in Frameworks */,
+				EC8270F52F5F4D7100FC56B7 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -91,6 +155,8 @@
 				EC0F90732ECD2D77005A2E49 /* Wasalt */,
 				EC0F90812ECD2D79005A2E49 /* WasaltTests */,
 				EC0F908B2ECD2D79005A2E49 /* WasaltUITests */,
+				EC8270F82F5F4D7100FC56B7 /* WasaltWidgets */,
+				EC8270F32F5F4D7100FC56B7 /* Frameworks */,
 				EC0F90722ECD2D77005A2E49 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -101,8 +167,18 @@
 				EC0F90712ECD2D77005A2E49 /* Wasalt.app */,
 				EC0F907E2ECD2D79005A2E49 /* WasaltTests.xctest */,
 				EC0F90882ECD2D79005A2E49 /* WasaltUITests.xctest */,
+				EC8270F22F5F4D7100FC56B7 /* WasaltWidgetsExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		EC8270F32F5F4D7100FC56B7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EC8270F42F5F4D7100FC56B7 /* WidgetKit.framework */,
+				EC8270F62F5F4D7100FC56B7 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -115,10 +191,12 @@
 				EC0F906D2ECD2D77005A2E49 /* Sources */,
 				EC0F906E2ECD2D77005A2E49 /* Frameworks */,
 				EC0F906F2ECD2D77005A2E49 /* Resources */,
+				EC8271072F5F4D7200FC56B7 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				EC8271012F5F4D7200FC56B7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				EC0F90732ECD2D77005A2E49 /* Wasalt */,
@@ -176,6 +254,28 @@
 			productReference = EC0F90882ECD2D79005A2E49 /* WasaltUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		EC8270F12F5F4D7100FC56B7 /* WasaltWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EC8271032F5F4D7200FC56B7 /* Build configuration list for PBXNativeTarget "WasaltWidgetsExtension" */;
+			buildPhases = (
+				EC8270EE2F5F4D7100FC56B7 /* Sources */,
+				EC8270EF2F5F4D7100FC56B7 /* Frameworks */,
+				EC8270F02F5F4D7100FC56B7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				EC8270F82F5F4D7100FC56B7 /* WasaltWidgets */,
+			);
+			name = WasaltWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = WasaltWidgetsExtension;
+			productReference = EC8270F22F5F4D7100FC56B7 /* WasaltWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -183,7 +283,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2600;
+				LastSwiftUpdateCheck = 2610;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					EC0F90702ECD2D77005A2E49 = {
@@ -196,6 +296,9 @@
 					EC0F90872ECD2D79005A2E49 = {
 						CreatedOnToolsVersion = 26.0.1;
 						TestTargetID = EC0F90702ECD2D77005A2E49;
+					};
+					EC8270F12F5F4D7100FC56B7 = {
+						CreatedOnToolsVersion = 26.1.1;
 					};
 				};
 			};
@@ -217,6 +320,7 @@
 				EC0F90702ECD2D77005A2E49 /* Wasalt */,
 				EC0F907D2ECD2D79005A2E49 /* WasaltTests */,
 				EC0F90872ECD2D79005A2E49 /* WasaltUITests */,
+				EC8270F12F5F4D7100FC56B7 /* WasaltWidgetsExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -237,6 +341,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		EC0F90862ECD2D79005A2E49 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC8270F02F5F4D7100FC56B7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -267,6 +378,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EC8270EE2F5F4D7100FC56B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -279,6 +397,11 @@
 			isa = PBXTargetDependency;
 			target = EC0F90702ECD2D77005A2E49 /* Wasalt */;
 			targetProxy = EC0F90892ECD2D79005A2E49 /* PBXContainerItemProxy */;
+		};
+		EC8271012F5F4D7200FC56B7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EC8270F12F5F4D7100FC56B7 /* WasaltWidgetsExtension */;
+			targetProxy = EC8271002F5F4D7200FC56B7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -420,6 +543,7 @@
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use your location to track your metro journey and send arrival notifications";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -460,6 +584,7 @@
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use your location to track your metro journey and send arrival notifications";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -570,6 +695,68 @@
 			};
 			name = Release;
 		};
+		EC8271042F5F4D7200FC56B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q3BRAU32HS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WasaltWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WasaltWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.Wasalt.WasaltWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EC8271052F5F4D7200FC56B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q3BRAU32HS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WasaltWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WasaltWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.Wasalt.WasaltWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -605,6 +792,15 @@
 			buildConfigurations = (
 				EC0F90992ECD2D79005A2E49 /* Debug */,
 				EC0F909A2ECD2D79005A2E49 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EC8271032F5F4D7200FC56B7 /* Build configuration list for PBXNativeTarget "WasaltWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC8271042F5F4D7200FC56B7 /* Debug */,
+				EC8271052F5F4D7200FC56B7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

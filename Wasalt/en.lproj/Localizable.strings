@@ -183,3 +183,15 @@
 "metro.line.green" = "Green Line";
 "metro.line.purple" = "Purple Line";
 
+// MARK: - ActivityKit
+"liveActivity.etaLabel" = "Estimated arrival time";
+"liveActivity.start" = "Start";
+"liveActivity.destination" = "Destination";
+"liveActivity.nextStation" = "Next station:";
+"liveActivity.stationsRemaining" = "%@ stations left";
+"liveActivity.arrivingNext" = "Next station";
+"liveActivity.nearArrival" = "Near arrival";
+"liveActivity.etaValue" = "%@ min";
+"liveActivity.compactNext" = "Next";
+"liveActivity.compactNear" = "Near";
+"liveActivity.compactEta" = "%@m";

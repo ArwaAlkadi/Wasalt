@@ -173,7 +173,7 @@
 "error.unknown" = "حدث خطأ غير متوقع";
 "trip.error.unknownLastStation" = "تعذر تحديد آخر محطة";
 "trip.error.nearestStationNotFound" = "تعذر تحديد أقرب محطة";
-"trip.error.differentLineWithSuggestion" = "موقعك الحالي على %@،اختر وجهة على نفس المسار";
+"trip.error.differentLineWithSuggestion" = "موقعك الحالي على %@، اختر وجهة على نفس المسار";
 
 // MARK: - Metro Lines
 "metro.line.blue" = "المسار الأزرق";

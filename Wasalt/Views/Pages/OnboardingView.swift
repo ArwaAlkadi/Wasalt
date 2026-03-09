@@ -27,7 +27,8 @@ struct OnboardingView: View {
                             Button("onboarding.skip".localized) {
                                 viewModel.skip()
                             }
-                            .padding(.horizontal, 30)
+                            .padding(.horizontal, 20)
+                            .padding()
                             .foregroundColor(.mainGreen)
                         }
                     }
@@ -39,7 +40,8 @@ struct OnboardingView: View {
                             let page = viewModel.pages[index]
                             let iconName = (colorScheme == .light) ? page.lightIcon : page.darkIcon
                             
-                            VStack(spacing: 25) {
+                            VStack(spacing: 40) {
+                                Spacer()
                                 ZStack {
                                     Circle()
                                         .frame(width: 290, height: 290)
@@ -52,9 +54,9 @@ struct OnboardingView: View {
                                         .frame(width: 250)
                                 }
                                 
-                                VStack {
+                                VStack ( spacing: 15) {
                                     Text(page.title)
-                                        .font(.title)
+                                        .font(.title2)
                                         .fontWeight(.bold)
                                     
                                     Text(page.subtitle)
@@ -62,6 +64,7 @@ struct OnboardingView: View {
                                         .multilineTextAlignment(.center)
                                         .padding(.horizontal, 40)
                                 }
+                                Spacer()
                             }
                             .tag(index)
                             .padding(.horizontal, 20)
@@ -112,7 +115,8 @@ struct OnboardingView: View {
                                 .padding(.trailing, 20)
                             }
                         }
-                        .padding(.bottom, 20)
+                        .padding()
+                       
                     }
                     .animation(.easeInOut, value: viewModel.currentPage)
                 }

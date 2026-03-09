@@ -10,6 +10,41 @@
 		EC8270F52F5F4D7100FC56B7 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC8270F42F5F4D7100FC56B7 /* WidgetKit.framework */; };
 		EC8270F72F5F4D7100FC56B7 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC8270F62F5F4D7100FC56B7 /* SwiftUI.framework */; };
 		EC8271022F5F4D7200FC56B7 /* WasaltWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EC8270F22F5F4D7100FC56B7 /* WasaltWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EC82713D2F5F7F5900FC56B7 /* metro_lines.geojson in Resources */ = {isa = PBXBuildFile; fileRef = EC82711E2F5F7F5900FC56B7 /* metro_lines.geojson */; };
+		EC82713E2F5F7F5900FC56B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EC8271362F5F7F5900FC56B7 /* Assets.xcassets */; };
+		EC8271402F5F7F5900FC56B7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = EC82713B2F5F7F5900FC56B7 /* Localizable.strings */; };
+		EC8271412F5F7F5900FC56B7 /* RootAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271172F5F7F5900FC56B7 /* RootAppView.swift */; };
+		EC8271422F5F7F5900FC56B7 /* WasaltApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271182F5F7F5900FC56B7 /* WasaltApp.swift */; };
+		EC8271432F5F7F5900FC56B7 /* AppAlertManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82711A2F5F7F5900FC56B7 /* AppAlertManager.swift */; };
+		EC8271442F5F7F5900FC56B7 /* LocalNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82711B2F5F7F5900FC56B7 /* LocalNotificationManager.swift */; };
+		EC8271452F5F7F5900FC56B7 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82711C2F5F7F5900FC56B7 /* LocationManager.swift */; };
+		EC8271462F5F7F5900FC56B7 /* MetroData.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82711F2F5F7F5900FC56B7 /* MetroData.swift */; };
+		EC8271472F5F7F5900FC56B7 /* MetroLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271202F5F7F5900FC56B7 /* MetroLine.swift */; };
+		EC8271482F5F7F5900FC56B7 /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271212F5F7F5900FC56B7 /* Station.swift */; };
+		EC8271492F5F7F5900FC56B7 /* MapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271232F5F7F5900FC56B7 /* MapViewModel.swift */; };
+		EC82714A2F5F7F5900FC56B7 /* MetroTripViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271242F5F7F5900FC56B7 /* MetroTripViewModel.swift */; };
+		EC82714B2F5F7F5900FC56B7 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271252F5F7F5900FC56B7 /* OnboardingViewModel.swift */; };
+		EC82714C2F5F7F5900FC56B7 /* PermissionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271262F5F7F5900FC56B7 /* PermissionViewModel.swift */; };
+		EC82714D2F5F7F5900FC56B7 /* SplashViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271272F5F7F5900FC56B7 /* SplashViewModel.swift */; };
+		EC82714E2F5F7F5900FC56B7 /* ArrivalSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271292F5F7F5900FC56B7 /* ArrivalSheet.swift */; };
+		EC82714F2F5F7F5900FC56B7 /* MetroLinesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82712A2F5F7F5900FC56B7 /* MetroLinesSheet.swift */; };
+		EC8271502F5F7F5900FC56B7 /* StationPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82712B2F5F7F5900FC56B7 /* StationPickerSheet.swift */; };
+		EC8271512F5F7F5900FC56B7 /* TrackingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82712C2F5F7F5900FC56B7 /* TrackingSheet.swift */; };
+		EC8271522F5F7F5900FC56B7 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82712E2F5F7F5900FC56B7 /* MainView.swift */; };
+		EC8271532F5F7F5900FC56B7 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82712F2F5F7F5900FC56B7 /* OnboardingView.swift */; };
+		EC8271542F5F7F5900FC56B7 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271302F5F7F5900FC56B7 /* SplashView.swift */; };
+		EC8271552F5F7F5900FC56B7 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271332F5F7F5900FC56B7 /* LiveActivityManager.swift */; };
+		EC8271562F5F7F5900FC56B7 /* MetroActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271342F5F7F5900FC56B7 /* MetroActivityAttributes.swift */; };
+		EC8271572F5F7F5900FC56B7 /* GuideMe.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271372F5F7F5900FC56B7 /* GuideMe.swift */; };
+		EC8271582F5F7F5900FC56B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EC8271362F5F7F5900FC56B7 /* Assets.xcassets */; };
+		EC8271592F5F7F5900FC56B7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = EC82713B2F5F7F5900FC56B7 /* Localizable.strings */; };
+		EC82715A2F5F7F5900FC56B7 /* MetroActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271342F5F7F5900FC56B7 /* MetroActivityAttributes.swift */; };
+		EC82715D2F5F7F6000FC56B7 /* WasaltTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82715B2F5F7F6000FC56B7 /* WasaltTests.swift */; };
+		EC8271612F5F7F6300FC56B7 /* WasaltUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82715E2F5F7F6300FC56B7 /* WasaltUITests.swift */; };
+		EC8271622F5F7F6300FC56B7 /* WasaltUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC82715F2F5F7F6300FC56B7 /* WasaltUITestsLaunchTests.swift */; };
+		EC8271682F5F7F6600FC56B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EC8271632F5F7F6600FC56B7 /* Assets.xcassets */; };
+		EC82716A2F5F7F6600FC56B7 /* MetroLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271652F5F7F6600FC56B7 /* MetroLiveActivityView.swift */; };
+		EC82716B2F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271662F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,63 +92,42 @@
 		EC8270F22F5F4D7100FC56B7 /* WasaltWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WasaltWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC8270F42F5F4D7100FC56B7 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		EC8270F62F5F4D7100FC56B7 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		EC8271172F5F7F5900FC56B7 /* RootAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootAppView.swift; sourceTree = "<group>"; };
+		EC8271182F5F7F5900FC56B7 /* WasaltApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WasaltApp.swift; sourceTree = "<group>"; };
+		EC82711A2F5F7F5900FC56B7 /* AppAlertManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAlertManager.swift; sourceTree = "<group>"; };
+		EC82711B2F5F7F5900FC56B7 /* LocalNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationManager.swift; sourceTree = "<group>"; };
+		EC82711C2F5F7F5900FC56B7 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		EC82711E2F5F7F5900FC56B7 /* metro_lines.geojson */ = {isa = PBXFileReference; lastKnownFileType = text; path = metro_lines.geojson; sourceTree = "<group>"; };
+		EC82711F2F5F7F5900FC56B7 /* MetroData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroData.swift; sourceTree = "<group>"; };
+		EC8271202F5F7F5900FC56B7 /* MetroLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroLine.swift; sourceTree = "<group>"; };
+		EC8271212F5F7F5900FC56B7 /* Station.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Station.swift; sourceTree = "<group>"; };
+		EC8271232F5F7F5900FC56B7 /* MapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewModel.swift; sourceTree = "<group>"; };
+		EC8271242F5F7F5900FC56B7 /* MetroTripViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroTripViewModel.swift; sourceTree = "<group>"; };
+		EC8271252F5F7F5900FC56B7 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		EC8271262F5F7F5900FC56B7 /* PermissionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionViewModel.swift; sourceTree = "<group>"; };
+		EC8271272F5F7F5900FC56B7 /* SplashViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewModel.swift; sourceTree = "<group>"; };
+		EC8271292F5F7F5900FC56B7 /* ArrivalSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrivalSheet.swift; sourceTree = "<group>"; };
+		EC82712A2F5F7F5900FC56B7 /* MetroLinesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroLinesSheet.swift; sourceTree = "<group>"; };
+		EC82712B2F5F7F5900FC56B7 /* StationPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationPickerSheet.swift; sourceTree = "<group>"; };
+		EC82712C2F5F7F5900FC56B7 /* TrackingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingSheet.swift; sourceTree = "<group>"; };
+		EC82712E2F5F7F5900FC56B7 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		EC82712F2F5F7F5900FC56B7 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		EC8271302F5F7F5900FC56B7 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		EC8271332F5F7F5900FC56B7 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		EC8271342F5F7F5900FC56B7 /* MetroActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroActivityAttributes.swift; sourceTree = "<group>"; };
+		EC8271362F5F7F5900FC56B7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EC8271372F5F7F5900FC56B7 /* GuideMe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideMe.swift; sourceTree = "<group>"; };
+		EC8271382F5F7F5900FC56B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EC8271392F5F7F5900FC56B7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		EC82713A2F5F7F5900FC56B7 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
+		EC82715B2F5F7F6000FC56B7 /* WasaltTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WasaltTests.swift; sourceTree = "<group>"; };
+		EC82715E2F5F7F6300FC56B7 /* WasaltUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WasaltUITests.swift; sourceTree = "<group>"; };
+		EC82715F2F5F7F6300FC56B7 /* WasaltUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WasaltUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		EC8271632F5F7F6600FC56B7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EC8271642F5F7F6600FC56B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EC8271652F5F7F6600FC56B7 /* MetroLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroLiveActivityView.swift; sourceTree = "<group>"; };
+		EC8271662F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WasaltWidgetsBundle.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		EC8270ED2F5F4A4C00FC56B7 /* Exceptions for "Wasalt" folder in "Wasalt" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = EC0F90702ECD2D77005A2E49 /* Wasalt */;
-		};
-		EC8271062F5F4D7200FC56B7 /* Exceptions for "WasaltWidgets" folder in "WasaltWidgetsExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = EC8270F12F5F4D7100FC56B7 /* WasaltWidgetsExtension */;
-		};
-		EC82710F2F5F4DEE00FC56B7 /* Exceptions for "Wasalt" folder in "WasaltWidgetsExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				"/Localized: Localizable.strings",
-				Assets.xcassets,
-				Widgets/MetroActivityAttributes.swift,
-			);
-			target = EC8270F12F5F4D7100FC56B7 /* WasaltWidgetsExtension */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		EC0F90732ECD2D77005A2E49 /* Wasalt */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				EC8270ED2F5F4A4C00FC56B7 /* Exceptions for "Wasalt" folder in "Wasalt" target */,
-				EC82710F2F5F4DEE00FC56B7 /* Exceptions for "Wasalt" folder in "WasaltWidgetsExtension" target */,
-			);
-			path = Wasalt;
-			sourceTree = "<group>";
-		};
-		EC0F90812ECD2D79005A2E49 /* WasaltTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = WasaltTests;
-			sourceTree = "<group>";
-		};
-		EC0F908B2ECD2D79005A2E49 /* WasaltUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = WasaltUITests;
-			sourceTree = "<group>";
-		};
-		EC8270F82F5F4D7100FC56B7 /* WasaltWidgets */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				EC8271062F5F4D7200FC56B7 /* Exceptions for "WasaltWidgets" folder in "WasaltWidgetsExtension" target */,
-			);
-			path = WasaltWidgets;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		EC0F906E2ECD2D77005A2E49 /* Frameworks */ = {
@@ -152,11 +166,11 @@
 		EC0F90682ECD2D77005A2E49 = {
 			isa = PBXGroup;
 			children = (
-				EC0F90732ECD2D77005A2E49 /* Wasalt */,
-				EC0F90812ECD2D79005A2E49 /* WasaltTests */,
-				EC0F908B2ECD2D79005A2E49 /* WasaltUITests */,
-				EC8270F82F5F4D7100FC56B7 /* WasaltWidgets */,
+				EC82713C2F5F7F5900FC56B7 /* Wasalt */,
+				EC8271672F5F7F6600FC56B7 /* WasaltWidgets */,
 				EC8270F32F5F4D7100FC56B7 /* Frameworks */,
+				EC82715C2F5F7F6000FC56B7 /* WasaltTests */,
+				EC8271602F5F7F6300FC56B7 /* WasaltUITests */,
 				EC0F90722ECD2D77005A2E49 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -181,6 +195,132 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		EC8271192F5F7F5900FC56B7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				EC8271182F5F7F5900FC56B7 /* WasaltApp.swift */,
+				EC8271172F5F7F5900FC56B7 /* RootAppView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		EC82711D2F5F7F5900FC56B7 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				EC82711A2F5F7F5900FC56B7 /* AppAlertManager.swift */,
+				EC82711B2F5F7F5900FC56B7 /* LocalNotificationManager.swift */,
+				EC82711C2F5F7F5900FC56B7 /* LocationManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		EC8271222F5F7F5900FC56B7 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				EC82711F2F5F7F5900FC56B7 /* MetroData.swift */,
+				EC8271202F5F7F5900FC56B7 /* MetroLine.swift */,
+				EC8271212F5F7F5900FC56B7 /* Station.swift */,
+				EC82711E2F5F7F5900FC56B7 /* metro_lines.geojson */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		EC8271282F5F7F5900FC56B7 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				EC8271242F5F7F5900FC56B7 /* MetroTripViewModel.swift */,
+				EC8271262F5F7F5900FC56B7 /* PermissionViewModel.swift */,
+				EC8271232F5F7F5900FC56B7 /* MapViewModel.swift */,
+				EC8271252F5F7F5900FC56B7 /* OnboardingViewModel.swift */,
+				EC8271272F5F7F5900FC56B7 /* SplashViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		EC82712D2F5F7F5900FC56B7 /* MainViewSheets */ = {
+			isa = PBXGroup;
+			children = (
+				EC82712A2F5F7F5900FC56B7 /* MetroLinesSheet.swift */,
+				EC82712B2F5F7F5900FC56B7 /* StationPickerSheet.swift */,
+				EC82712C2F5F7F5900FC56B7 /* TrackingSheet.swift */,
+				EC8271292F5F7F5900FC56B7 /* ArrivalSheet.swift */,
+			);
+			path = MainViewSheets;
+			sourceTree = "<group>";
+		};
+		EC8271312F5F7F5900FC56B7 /* Pages */ = {
+			isa = PBXGroup;
+			children = (
+				EC82712E2F5F7F5900FC56B7 /* MainView.swift */,
+				EC82712F2F5F7F5900FC56B7 /* OnboardingView.swift */,
+				EC8271302F5F7F5900FC56B7 /* SplashView.swift */,
+			);
+			path = Pages;
+			sourceTree = "<group>";
+		};
+		EC8271322F5F7F5900FC56B7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EC8271312F5F7F5900FC56B7 /* Pages */,
+				EC82712D2F5F7F5900FC56B7 /* MainViewSheets */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		EC8271352F5F7F5900FC56B7 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				EC8271342F5F7F5900FC56B7 /* MetroActivityAttributes.swift */,
+				EC8271332F5F7F5900FC56B7 /* LiveActivityManager.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		EC82713C2F5F7F5900FC56B7 /* Wasalt */ = {
+			isa = PBXGroup;
+			children = (
+				EC8271192F5F7F5900FC56B7 /* App */,
+				EC82711D2F5F7F5900FC56B7 /* Managers */,
+				EC8271222F5F7F5900FC56B7 /* Models */,
+				EC8271282F5F7F5900FC56B7 /* ViewModels */,
+				EC8271322F5F7F5900FC56B7 /* Views */,
+				EC8271352F5F7F5900FC56B7 /* Widgets */,
+				EC8271362F5F7F5900FC56B7 /* Assets.xcassets */,
+				EC8271372F5F7F5900FC56B7 /* GuideMe.swift */,
+				EC8271382F5F7F5900FC56B7 /* Info.plist */,
+				EC82713B2F5F7F5900FC56B7 /* Localizable.strings */,
+			);
+			path = Wasalt;
+			sourceTree = "<group>";
+		};
+		EC82715C2F5F7F6000FC56B7 /* WasaltTests */ = {
+			isa = PBXGroup;
+			children = (
+				EC82715B2F5F7F6000FC56B7 /* WasaltTests.swift */,
+			);
+			path = WasaltTests;
+			sourceTree = "<group>";
+		};
+		EC8271602F5F7F6300FC56B7 /* WasaltUITests */ = {
+			isa = PBXGroup;
+			children = (
+				EC82715E2F5F7F6300FC56B7 /* WasaltUITests.swift */,
+				EC82715F2F5F7F6300FC56B7 /* WasaltUITestsLaunchTests.swift */,
+			);
+			path = WasaltUITests;
+			sourceTree = "<group>";
+		};
+		EC8271672F5F7F6600FC56B7 /* WasaltWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				EC8271662F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift */,
+				EC8271652F5F7F6600FC56B7 /* MetroLiveActivityView.swift */,
+				EC8271632F5F7F6600FC56B7 /* Assets.xcassets */,
+				EC8271642F5F7F6600FC56B7 /* Info.plist */,
+			);
+			path = WasaltWidgets;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -197,9 +337,6 @@
 			);
 			dependencies = (
 				EC8271012F5F4D7200FC56B7 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				EC0F90732ECD2D77005A2E49 /* Wasalt */,
 			);
 			name = Wasalt;
 			packageProductDependencies = (
@@ -221,9 +358,6 @@
 			dependencies = (
 				EC0F90802ECD2D79005A2E49 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				EC0F90812ECD2D79005A2E49 /* WasaltTests */,
-			);
 			name = WasaltTests;
 			packageProductDependencies = (
 			);
@@ -244,9 +378,6 @@
 			dependencies = (
 				EC0F908A2ECD2D79005A2E49 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				EC0F908B2ECD2D79005A2E49 /* WasaltUITests */,
-			);
 			name = WasaltUITests;
 			packageProductDependencies = (
 			);
@@ -265,9 +396,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				EC8270F82F5F4D7100FC56B7 /* WasaltWidgets */,
 			);
 			name = WasaltWidgetsExtension;
 			packageProductDependencies = (
@@ -330,6 +458,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC82713D2F5F7F5900FC56B7 /* metro_lines.geojson in Resources */,
+				EC82713E2F5F7F5900FC56B7 /* Assets.xcassets in Resources */,
+				EC8271402F5F7F5900FC56B7 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -351,6 +482,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC8271682F5F7F6600FC56B7 /* Assets.xcassets in Resources */,
+				EC8271582F5F7F5900FC56B7 /* Assets.xcassets in Resources */,
+				EC8271592F5F7F5900FC56B7 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -361,6 +495,29 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC8271412F5F7F5900FC56B7 /* RootAppView.swift in Sources */,
+				EC8271422F5F7F5900FC56B7 /* WasaltApp.swift in Sources */,
+				EC8271432F5F7F5900FC56B7 /* AppAlertManager.swift in Sources */,
+				EC8271442F5F7F5900FC56B7 /* LocalNotificationManager.swift in Sources */,
+				EC8271452F5F7F5900FC56B7 /* LocationManager.swift in Sources */,
+				EC8271462F5F7F5900FC56B7 /* MetroData.swift in Sources */,
+				EC8271472F5F7F5900FC56B7 /* MetroLine.swift in Sources */,
+				EC8271482F5F7F5900FC56B7 /* Station.swift in Sources */,
+				EC8271492F5F7F5900FC56B7 /* MapViewModel.swift in Sources */,
+				EC82714A2F5F7F5900FC56B7 /* MetroTripViewModel.swift in Sources */,
+				EC82714B2F5F7F5900FC56B7 /* OnboardingViewModel.swift in Sources */,
+				EC82714C2F5F7F5900FC56B7 /* PermissionViewModel.swift in Sources */,
+				EC82714D2F5F7F5900FC56B7 /* SplashViewModel.swift in Sources */,
+				EC82714E2F5F7F5900FC56B7 /* ArrivalSheet.swift in Sources */,
+				EC82714F2F5F7F5900FC56B7 /* MetroLinesSheet.swift in Sources */,
+				EC8271502F5F7F5900FC56B7 /* StationPickerSheet.swift in Sources */,
+				EC8271512F5F7F5900FC56B7 /* TrackingSheet.swift in Sources */,
+				EC8271522F5F7F5900FC56B7 /* MainView.swift in Sources */,
+				EC8271532F5F7F5900FC56B7 /* OnboardingView.swift in Sources */,
+				EC8271542F5F7F5900FC56B7 /* SplashView.swift in Sources */,
+				EC8271552F5F7F5900FC56B7 /* LiveActivityManager.swift in Sources */,
+				EC8271562F5F7F5900FC56B7 /* MetroActivityAttributes.swift in Sources */,
+				EC8271572F5F7F5900FC56B7 /* GuideMe.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -368,6 +525,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC82715D2F5F7F6000FC56B7 /* WasaltTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -375,6 +533,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC8271612F5F7F6300FC56B7 /* WasaltUITests.swift in Sources */,
+				EC8271622F5F7F6300FC56B7 /* WasaltUITestsLaunchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,6 +542,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC82716A2F5F7F6600FC56B7 /* MetroLiveActivityView.swift in Sources */,
+				EC82716B2F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift in Sources */,
+				EC82715A2F5F7F5900FC56B7 /* MetroActivityAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -404,6 +567,18 @@
 			targetProxy = EC8271002F5F4D7200FC56B7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		EC82713B2F5F7F5900FC56B7 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				EC8271392F5F7F5900FC56B7 /* en */,
+				EC82713A2F5F7F5900FC56B7 /* ar */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		EC0F90902ECD2D79005A2E49 /* Debug */ = {

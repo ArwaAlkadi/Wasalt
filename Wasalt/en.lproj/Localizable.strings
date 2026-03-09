@@ -138,6 +138,8 @@
 "station.transfer.message" = "You can transfer here to %@";
 "lineSupport.notice" = "Currently only one line is supported";
 "common.or" = "or";
+"sheet.search" = "Search for a station or line...";
+"sheet.noResults" = "No results found";
 
 // MARK: - Tracking
 "tracking.eta" = "Estimated arrival time %@ min";

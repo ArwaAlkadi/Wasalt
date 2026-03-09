@@ -138,6 +138,8 @@
 "station.transfer.message" = "تقدر تحول من هنا إلى %@";
 "lineSupport.notice" = "حالياً ندعم مسار واحد";
 "common.or" = "أو";
+"sheet.search" = "ابحث عن محطة أو مسار...";
+"sheet.noResults" = "لا يوجد نتائج";
 
 // MARK: - Tracking
 "tracking.eta" = "الوقت المتوقع للوصول %@ دقيقة";

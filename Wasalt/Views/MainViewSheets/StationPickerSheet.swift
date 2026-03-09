@@ -49,7 +49,7 @@ struct StationSheetView: View {
                     Spacer()
                 }
                 .padding(.horizontal, 10)
-                .padding(.top, 20)
+                .padding(.top, 40)
 
                 if !metroVM.statusText.isEmpty {
                     HStack(alignment: .top, spacing: 6) {

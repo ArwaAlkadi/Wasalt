@@ -14,7 +14,8 @@ struct MainView: View {
     @State private var showTrackingSheet: Bool = false
     @State private var showArrivalSheet: Bool = false
     @State private var showStationSheet: Bool = false
-
+    @State private var lineSheetDetent: PresentationDetent = .height(400)
+    
     @Environment(\.colorScheme) var scheme
 
     // MARK: - Init
@@ -84,16 +85,7 @@ struct MainView: View {
 
         // MARK: - Metro Lines Sheet
         .sheet(isPresented: $showLineSheet) {
-            MetroLinesSheet(
-                showSheet: $showLineSheet,
-                showTrackingSheet: $showTrackingSheet,
-                metroVM: metroVM,
-                permissionsVM: permissionsVM,
-                getCurrentLocation: { locationManager.userLocation }
-            )
-            .presentationDetents([.height(400), .large])
-            .presentationDragIndicator(.hidden)
-            .presentationBackgroundInteraction(.enabled)
+            metroLinesSheet
         }
 
         // MARK: - Tracking Sheet
@@ -226,6 +218,21 @@ struct MainView: View {
         }
     }
 
+    // MARK: - Metro Lines Sheet View
+    private var metroLinesSheet: some View {
+        MetroLinesSheet(
+            showSheet: $showLineSheet,
+            showTrackingSheet: $showTrackingSheet,
+            currentDetent: $lineSheetDetent,
+            metroVM: metroVM,
+            permissionsVM: permissionsVM,
+            getCurrentLocation: { locationManager.userLocation }
+        )
+        .presentationDetents([.height(400), .large], selection: $lineSheetDetent)
+        .presentationDragIndicator(.hidden)
+        .presentationBackgroundInteraction(.enabled)
+    }
+    
     // MARK: - Banner View
     private var bannerView: some View {
         HStack {

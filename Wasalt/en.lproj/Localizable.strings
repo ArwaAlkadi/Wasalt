@@ -188,10 +188,13 @@
 "liveActivity.start" = "Start";
 "liveActivity.destination" = "Destination";
 "liveActivity.nextStation" = "Next station:";
-"liveActivity.stationsRemaining" = "%@ stations left";
 "liveActivity.arrivingNext" = "Next station";
 "liveActivity.nearArrival" = "Near arrival";
 "liveActivity.etaValue" = "%@ min";
 "liveActivity.compactNext" = "Next";
 "liveActivity.compactNear" = "Near";
 "liveActivity.compactEta" = "%@m";
+"liveActivity.stationsRemaining.one" = "1 station left";
+"liveActivity.stationsRemaining.two" = "2 stations left";
+"liveActivity.stationsRemaining.many" = "%@ stations left";
+"liveActivity.stationsRemaining.singular" = "%@ stations left";

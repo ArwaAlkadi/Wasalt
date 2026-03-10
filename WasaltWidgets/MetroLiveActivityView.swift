@@ -30,7 +30,7 @@ struct MetroLiveActivityView: Widget {
                             .foregroundColor(.white)
                             .lineLimit(1)
                         Spacer()
-                        Text(String(format: "liveActivity.stationsRemaining".localized, "\(context.state.stationsRemaining)"))
+                        Text(stationsRemainingText(context.state.stationsRemaining))
                             .font(.caption.bold())
                             .foregroundColor(.mainGreen1)
                             .lineLimit(1)
@@ -125,7 +125,7 @@ struct MetroLiveActivityView: Widget {
                                 .foregroundColor(.white)
                                 .lineLimit(1)
                             Spacer()
-                            Text(String(format: "liveActivity.stationsRemaining".localized, "\(context.state.stationsRemaining)"))
+                            Text(stationsRemainingText(context.state.stationsRemaining))
                                 .font(.caption.bold())
                                 .foregroundColor(.mainGreen1)
                                 .lineLimit(1)
@@ -223,6 +223,19 @@ struct MetroLiveActivityView: Widget {
             return "liveActivity.compactNear".localized
         }
         return String(format: "liveActivity.compactEta".localized, "\(context.state.etaMinutes)")
+    }
+    
+    private func stationsRemainingText(_ count: Int) -> String {
+        switch count {
+        case 1:
+            return "liveActivity.stationsRemaining.one".localized
+        case 2:
+            return "liveActivity.stationsRemaining.two".localized
+        case 3...10:
+            return String(format: "liveActivity.stationsRemaining.many".localized, "\(count)")
+        default:
+            return String(format: "liveActivity.stationsRemaining.singular".localized, "\(count)")
+        }
     }
 }
 

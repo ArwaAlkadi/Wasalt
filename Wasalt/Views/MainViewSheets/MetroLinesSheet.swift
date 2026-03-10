@@ -17,7 +17,8 @@ struct MetroLinesSheet: View {
     @State private var selectedLine: MetroLine? = nil
     @State private var nearestStation: Station? = nil
     @State private var searchText: String = ""
-
+    @State private var navigatedFromSearch: Bool = false
+    
     @ObservedObject var metroVM: MetroTripViewModel
     @ObservedObject var permissionsVM: PermissionsViewModel
 
@@ -182,11 +183,11 @@ struct MetroLinesSheet: View {
                         ScrollView {
                             ForEach(Array(searchResults.enumerated()), id: \.offset) { _, result in
                                 Button {
+                                    navigatedFromSearch = true
                                     selectedLine = result.line
                                     metroVM.filterStations(for: result.line)
                                     metroVM.selectDestination(result.station)
                                     metroVM.statusText = ""
-                                    searchText = ""
                                 } label: {
                                     HStack {
                                         Circle()
@@ -270,8 +271,16 @@ struct MetroLinesSheet: View {
                             line: line
                         )
                         .background(Color.stationGreen2)
+                        .onDisappear {
+                            if !navigatedFromSearch {
+                                searchText = ""
+                            }
+                            navigatedFromSearch = false
+                            selectedLine = nil
+                        }
                     }
                 }
+                
             }
         }
     }

@@ -154,11 +154,11 @@ struct StationSheetView: View {
                         } label: {
                             Image(systemName: "lightbulb.fill")
                                 .font(.footnote)
-                                .foregroundStyle(Color.white.opacity(0.9))
+                                .foregroundStyle(Color.white)
                                 .padding(8)
                                 .background(
                                     Circle()
-                                        .fill(Color.gray.opacity(0.5))
+                                        .fill(Color.gray.opacity(0.6))
                                 )
                         }
                         .buttonStyle(.plain)

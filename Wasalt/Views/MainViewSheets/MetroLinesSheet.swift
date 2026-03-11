@@ -202,9 +202,9 @@ struct MetroLinesSheet: View {
                                                 .font(.caption)
                                         }
                                         Spacer()
-                                        Image(systemName: "chevron.right")
+                                        Image(systemName: Locale.current.language.languageCode?.identifier == "ar" ? "chevron.left" : "chevron.right")
                                             .font(.body.bold())
-                                            .foregroundColor(.black.opacity(0.4))
+                                            .foregroundColor(.black.opacity(0.5))
                                     }
                                     .frame(minHeight: 40)
                                     .padding()

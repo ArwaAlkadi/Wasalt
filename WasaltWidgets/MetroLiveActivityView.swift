@@ -157,7 +157,7 @@ struct MetroLiveActivityView: Widget {
 
                             Spacer()
                                 .overlay(
-                                    Image(systemName: "arrow.left.arrow.right")
+                                    Image(systemName: Locale.current.language.languageCode?.identifier == "ar" ? "arrow.left" : "arrow.right")
                                         .foregroundColor(.mainGreen1)
                                         .font(.caption.bold())
                                 )

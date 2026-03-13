@@ -128,6 +128,8 @@ struct MainView: View {
                let start = metroVM.startStation,
                let dest = metroVM.selectedDestination {
 
+                // Enable background GPS + show blue indicator
+                locationManager.enableBackgroundTracking()
                 locationManager.startTripGeofences(
                     start: start,
                     destination: dest,
@@ -135,6 +137,8 @@ struct MainView: View {
                 )
 
             } else {
+                // Hide blue indicator — trip ended
+                locationManager.disableBackgroundTracking()
                 locationManager.stopTripGeofences()
             }
         }

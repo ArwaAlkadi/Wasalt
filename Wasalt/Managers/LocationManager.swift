@@ -66,14 +66,27 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
         super.init()
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBest
-
-        if let modes = Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String],
-           modes.contains("location") {
-            manager.allowsBackgroundLocationUpdates = true
-            manager.pausesLocationUpdatesAutomatically = false
-        }
-
+        // Background tracking is OFF by default — enabled only during an active trip
         startExpiryTimer()
+    }
+
+    // MARK: - Background Tracking (Trip Only)
+    /// Call when trip starts — shows the blue status bar indicator
+    func enableBackgroundTracking() {
+        guard let modes = Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String],
+              modes.contains("location") else { return }
+        manager.allowsBackgroundLocationUpdates = true
+        manager.pausesLocationUpdatesAutomatically = false
+        manager.showsBackgroundLocationIndicator = true
+        print("🔵 [Location] Background tracking ENABLED")
+    }
+
+    /// Call when trip ends — hides the blue status bar indicator
+    func disableBackgroundTracking() {
+        manager.allowsBackgroundLocationUpdates = false
+        manager.pausesLocationUpdatesAutomatically = true
+        manager.showsBackgroundLocationIndicator = false
+        print("⚫ [Location] Background tracking DISABLED")
     }
 
     func requestPermission() {

@@ -186,6 +186,16 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		EC7A251C2F6392EE000607B6 /* Other */ = {
+			isa = PBXGroup;
+			children = (
+				EC8271372F5F7F5900FC56B7 /* GuideMe.swift */,
+				EC8271362F5F7F5900FC56B7 /* Assets.xcassets */,
+				EC82713B2F5F7F5900FC56B7 /* Localizable.strings */,
+			);
+			path = Other;
+			sourceTree = "<group>";
+		};
 		EC8270F32F5F4D7100FC56B7 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -285,10 +295,8 @@
 				EC8271282F5F7F5900FC56B7 /* ViewModels */,
 				EC8271322F5F7F5900FC56B7 /* Views */,
 				EC8271352F5F7F5900FC56B7 /* Widgets */,
-				EC8271362F5F7F5900FC56B7 /* Assets.xcassets */,
-				EC8271372F5F7F5900FC56B7 /* GuideMe.swift */,
+				EC7A251C2F6392EE000607B6 /* Other */,
 				EC8271382F5F7F5900FC56B7 /* Info.plist */,
-				EC82713B2F5F7F5900FC56B7 /* Localizable.strings */,
 			);
 			path = Wasalt;
 			sourceTree = "<group>";

@@ -142,7 +142,9 @@
 "sheet.noResults" = "No results found";
 
 // MARK: - Tracking
-"tracking.eta" = "Estimated arrival time %@ min";
+"tracking.eta" = "Estimated arrival time %@m";
+"tracking.eta.hours" = "Estimated arrival time %@h %@m";
+"tracking.eta.hoursOnly" = "Estimated arrival time %@h";
 "tracking.start" = "Start";
 "tracking.destination" = "Destination";
 "tracking.change" = "Change Station";

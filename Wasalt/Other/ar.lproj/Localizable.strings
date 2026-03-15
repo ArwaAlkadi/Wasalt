@@ -142,7 +142,9 @@
 "sheet.noResults" = "لا يوجد نتائج";
 
 // MARK: - Tracking
-"tracking.eta" = "الوقت المتوقع للوصول %@ دقيقة";
+"tracking.eta" = "الوقت المتوقع للوصول %@د";
+"tracking.eta.hours" = "الوقت المتوقع للوصول %@س %@د";
+"tracking.eta.hoursOnly" = "الوقت المتوقع للوصول %@س";
 "tracking.start" = "البداية";
 "tracking.destination" = "الوجهة";
 "tracking.change" = "تغيير المحطة";

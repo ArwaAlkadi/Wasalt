@@ -366,10 +366,34 @@ struct TrackingSheet: View {
 
     // MARK: - ETA Text
     private var etaDisplayText: String {
-    if metroVM.stationsRemaining == 1 { return String(format: "tracking.nextStation".localized, "\(metroVM.etaMinutes)")
- }
+        if metroVM.stationsRemaining == 1 {
+            return "tracking.nextStation".localized
+        }
         if metroVM.etaMinutes == 0 { return "tracking.nearDestination".localized }
-        return String(format: "tracking.eta".localized, "\(metroVM.etaMinutes)")
+        if metroVM.etaMinutes < 60 {
+            return String(format: "tracking.eta".localized, "\(metroVM.etaMinutes)")
+        }
+        let hours = metroVM.etaMinutes / 60
+        let remaining = metroVM.etaMinutes % 60
+        if remaining == 0 {
+            return String(format: "tracking.eta.hoursOnly".localized, "\(hours)")
+        } else {
+            return String(format: "tracking.eta.hours".localized, "\(hours)", "\(remaining)")
+        }
+    }
+
+    // MARK: - Format ETA
+    private func formatETA(_ minutes: Int) -> String {
+        if minutes < 60 {
+            return "\(minutes)"
+        }
+        let hours = minutes / 60
+        let remaining = minutes % 60
+        if remaining == 0 {
+            return String(format: "tracking.eta.hoursOnly".localized, "\(hours)")
+        } else {
+            return String(format: "tracking.eta.hours".localized, "\(hours)", "\(remaining)")
+        }
     }
 }
 

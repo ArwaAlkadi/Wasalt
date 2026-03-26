@@ -45,6 +45,8 @@
 		EC8271682F5F7F6600FC56B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EC8271632F5F7F6600FC56B7 /* Assets.xcassets */; };
 		EC82716A2F5F7F6600FC56B7 /* MetroLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271652F5F7F6600FC56B7 /* MetroLiveActivityView.swift */; };
 		EC82716B2F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8271662F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift */; };
+		ECB9E7302F74C93500F36514 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ECB9E72E2F74C93500F36514 /* InfoPlist.strings */; };
+		ECB9E7312F74C93500F36514 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ECB9E72E2F74C93500F36514 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -127,6 +129,8 @@
 		EC8271642F5F7F6600FC56B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EC8271652F5F7F6600FC56B7 /* MetroLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetroLiveActivityView.swift; sourceTree = "<group>"; };
 		EC8271662F5F7F6600FC56B7 /* WasaltWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WasaltWidgetsBundle.swift; sourceTree = "<group>"; };
+		ECB9E72F2F74C93500F36514 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		ECB9E7322F74C96900F36514 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -192,6 +196,7 @@
 				EC8271372F5F7F5900FC56B7 /* GuideMe.swift */,
 				EC8271362F5F7F5900FC56B7 /* Assets.xcassets */,
 				EC82713B2F5F7F5900FC56B7 /* Localizable.strings */,
+				ECB9E72E2F74C93500F36514 /* InfoPlist.strings */,
 			);
 			path = Other;
 			sourceTree = "<group>";
@@ -467,6 +472,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EC82713D2F5F7F5900FC56B7 /* metro_lines.geojson in Resources */,
+				ECB9E7312F74C93500F36514 /* InfoPlist.strings in Resources */,
 				EC82713E2F5F7F5900FC56B7 /* Assets.xcassets in Resources */,
 				EC8271402F5F7F5900FC56B7 /* Localizable.strings in Resources */,
 			);
@@ -491,6 +497,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EC8271682F5F7F6600FC56B7 /* Assets.xcassets in Resources */,
+				ECB9E7302F74C93500F36514 /* InfoPlist.strings in Resources */,
 				EC8271582F5F7F5900FC56B7 /* Assets.xcassets in Resources */,
 				EC8271592F5F7F5900FC56B7 /* Localizable.strings in Resources */,
 			);
@@ -584,6 +591,15 @@
 				EC82713A2F5F7F5900FC56B7 /* ar */,
 			);
 			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		ECB9E72E2F74C93500F36514 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				ECB9E72F2F74C93500F36514 /* en */,
+				ECB9E7322F74C96900F36514 /* ar */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -723,6 +739,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Wasalt/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Wasalt;
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use your location to track your metro journey and send arrival notifications";
@@ -731,14 +748,14 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.Wasalt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guide;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -764,6 +781,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Wasalt/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Wasalt;
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "We need your location in the background to track your subway journey and alert you when you arrive.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use your location to track your metro journey and send arrival notifications";
@@ -772,14 +790,14 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.Wasalt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guide;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -804,7 +822,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.WasaltTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guideTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -826,7 +844,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.WasaltTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guideTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -846,7 +864,7 @@
 				DEVELOPMENT_TEAM = Q3BRAU32HS;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.WasaltUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guideUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -866,7 +884,7 @@
 				DEVELOPMENT_TEAM = Q3BRAU32HS;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.WasaltUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guideUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -897,7 +915,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.Wasalt.WasaltWidgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guide.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -928,7 +946,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.Team1.Wasalt.WasaltWidgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metro.guide.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
